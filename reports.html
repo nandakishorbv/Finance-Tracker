@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reports - Finance Tracker</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ₹
+            </div>
+
+            <div>
+
+                <h2>Finance</h2>
+
+                <span>Tracker</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MENU
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="transactions.html">
+
+                <span class="nav-icon">
+                    ⇄
+                </span>
+
+                Transactions
+
+            </a>
+
+
+            <a href="investments.html">
+
+                <span class="nav-icon">
+                    ↗
+                </span>
+
+                Investments
+
+            </a>
+
+
+            <a
+                href="reports.html"
+                class="active"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Reports
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="secure-box">
+
+                <div class="secure-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <strong>
+                        Your finances
+                    </strong>
+
+                    <span>
+                        are safely stored
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <div class="page-label">
+                    FINANCIAL ANALYTICS
+                </div>
+
+                <h1>
+                    Reports & Insights
+                </h1>
+
+                <p class="welcome">
+                    Understand your spending, income and investment performance.
+                </p>
+
+            </div>
+
+
+            <div class="header-date">
+
+                <span class="date-icon">
+                    ◷
+                </span>
+
+                <div>
+
+                    <span class="date-label">
+                        TODAY
+                    </span>
+
+                    <strong id="todayDate">
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             SUMMARY CARDS
+        ====================================================== -->
+
+        <section class="summary-cards">
+
+
+            <!-- INCOME -->
+
+            <div class="summary-card income-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon income-icon">
+                        ↗
+                    </div>
+
+                    <span class="card-badge green-badge">
+                        Income
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Total Income
+                </p>
+
+
+                <h2 id="reportIncome">
+                    ₹0
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        Total recorded income
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EXPENSE -->
+
+            <div class="summary-card expense-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon expense-icon">
+                        ↘
+                    </div>
+
+                    <span class="card-badge red-badge">
+                        Spending
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Total Expenses
+                </p>
+
+
+                <h2 id="reportExpenses">
+                    ₹0
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        Total recorded spending
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- INVESTMENT -->
+
+            <div class="summary-card investment-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon investment-icon">
+                        ◈
+                    </div>
+
+                    <span class="card-badge purple-badge">
+                        Portfolio
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Total Investments
+                </p>
+
+
+                <h2 id="reportInvestments">
+                    ₹0
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        Total amount invested
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BALANCE -->
+
+            <div class="summary-card balance-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon balance-icon">
+                        ₹
+                    </div>
+
+                    <span class="card-badge">
+                        Balance
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Remaining Balance
+                </p>
+
+
+                <h2 id="reportBalance">
+                    ₹0
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        After expenses & investments
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CHARTS
+        ====================================================== -->
+
+        <section class="chart-grid">
+
+
+            <!-- MONTHLY CHART -->
+
+            <div class="dashboard-panel monthly-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <p class="panel-label">
+                            PERFORMANCE
+                        </p>
+
+                        <h2>
+                            Income vs Expenses
+                        </h2>
+
+                    </div>
+
+
+                    <span class="year-badge">
+                        2026
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="chart-wrapper"
+                    style="height:320px;"
+                >
+
+                    <canvas
+                        id="incomeExpenseChart"
+                    ></canvas>
+
+                </div>
+
+
+                <div class="chart-legend">
+
+                    <span>
+
+                        <i class="legend-income"></i>
+
+                        Income
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="legend-expense"></i>
+
+                        Expenses
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EXPENSE BREAKDOWN -->
+
+            <div class="dashboard-panel expense-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <p class="panel-label">
+                            SPENDING
+                        </p>
+
+                        <h2>
+                            Expense Breakdown
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="donut-wrapper"
+                    style="height:260px;"
+                >
+
+                    <canvas
+                        id="expenseChart"
+                    ></canvas>
+
+
+                    <div class="donut-center">
+
+                        <span>
+                            TOTAL
+                        </span>
+
+                        <strong id="expenseChartTotal">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="expense-legend"
+                    id="expenseLegend"
+                ></div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             FINANCIAL HEALTH
+        ====================================================== -->
+
+        <section class="status-section">
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <p class="panel-label">
+                        FINANCIAL HEALTH
+                    </p>
+
+                    <h2>
+                        Financial Overview
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-grid">
+
+
+                <div class="status-card">
+
+                    <div class="status-icon blue-status">
+                        ₹
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Available Balance
+                        </span>
+
+                        <strong id="summaryBalance">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="status-card">
+
+                    <div class="status-icon green-status">
+                        ↗
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Income After Expenses
+                        </span>
+
+                        <strong id="summaryAfterExpenses">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="status-card">
+
+                    <div class="status-icon purple-status">
+                        ◈
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Invested
+                        </span>
+
+                        <strong id="summaryInvestments">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="status-card">
+
+                    <div class="status-icon orange-status">
+                        ↑
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Investment Value
+                        </span>
+
+                        <strong id="summaryInvestmentValue">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             EXPENSE CATEGORY ANALYSIS
+        ====================================================== -->
+
+        <section class="transactions-section dashboard-panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="panel-label">
+                        SPENDING ANALYSIS
+                    </p>
+
+                    <h2>
+                        Expense Category Analysis
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Share
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="categoryTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             MONTHLY SUMMARY
+        ====================================================== -->
+
+        <section class="transactions-section dashboard-panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="panel-label">
+                        MONTHLY PERFORMANCE
+                    </p>
+
+                    <h2>
+                        Monthly Summary
+                    </h2>
+
+                </div>
+
+
+                <span class="year-badge">
+                    2026
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Month
+                            </th>
+
+                            <th>
+                                Income
+                            </th>
+
+                            <th>
+                                Expenses
+                            </th>
+
+                            <th>
+                                Net Balance
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="monthlyTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             INVESTMENT PERFORMANCE
+        ====================================================== -->
+
+        <section class="transactions-section dashboard-panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="panel-label">
+                        INVESTMENT PERFORMANCE
+                    </p>
+
+                    <h2>
+                        Investment Summary
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="status-grid">
+
+
+                <div class="status-card">
+
+                    <div class="status-icon purple-status">
+                        ◈
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Invested
+                        </span>
+
+                        <strong id="investmentTotal">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="status-card">
+
+                    <div class="status-icon blue-status">
+                        ₹
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Current Value
+                        </span>
+
+                        <strong id="investmentValue">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="status-card">
+
+                    <div class="status-icon green-status">
+                        ↑
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Returns
+                        </span>
+
+                        <strong id="investmentReturns">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="status-card">
+
+                    <div class="status-icon orange-status">
+                        %
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Return Percentage
+                        </span>
+
+                        <strong id="investmentPercentage">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TRANSACTION REPORT
+        ====================================================== -->
+
+        <section class="transactions-section dashboard-panel">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="panel-label">
+                        ACTIVITY
+                    </p>
+
+                    <h2>
+                        Transaction Report
+                    </h2>
+
+                </div>
+
+
+                <span id="transactionCount">
+                    0 Transactions
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Description
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="reportTransactionTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <span>
+                Finance Tracker
+            </span>
+
+            <span>
+                Personal Finance & Investment Management
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   LOAD DATA
+========================================================= */
+
+const transactions =
+    JSON.parse(
+        localStorage.getItem("transactions")
+    ) || [];
+
+
+const investments =
+    JSON.parse(
+        localStorage.getItem("investments")
+    ) || [];
+
+
+/* =========================================================
+   TODAY
+========================================================= */
+
+const todayDate =
+    document.getElementById(
+        "todayDate"
+    );
+
+
+todayDate.textContent =
+    new Date().toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+
+/* =========================================================
+   MONEY
+========================================================= */
+
+function money(value) {
+
+    return "₹" +
+        Number(value || 0)
+        .toLocaleString("en-IN");
+
+}
+
+
+/* =========================================================
+   TRANSACTION TOTALS
+========================================================= */
+
+let totalIncome = 0;
+
+let totalExpenses = 0;
+
+
+transactions.forEach(
+    function(transaction) {
+
+        const amount =
+            Number(transaction.amount) || 0;
+
+
+        if (
+            transaction.type === "Income"
+        ) {
+
+            totalIncome += amount;
+
+        }
+
+
+        if (
+            transaction.type === "Expense"
+        ) {
+
+            totalExpenses += amount;
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INVESTMENTS
+========================================================= */
+
+let totalInvested = 0;
+
+let currentInvestmentValue = 0;
+
+
+investments.forEach(
+    function(investment) {
+
+        totalInvested +=
+            Number(
+                investment.invested ??
+                investment.investedAmount ??
+                investment.amount ??
+                0
+            ) || 0;
+
+
+        currentInvestmentValue +=
+            Number(
+                investment.currentValue ??
+                investment.current_value ??
+                investment.value ??
+                0
+            ) || 0;
+
+    }
+);
+
+
+const investmentReturns =
+    currentInvestmentValue -
+    totalInvested;
+
+
+const investmentPercentage =
+    totalInvested > 0
+        ? (
+            investmentReturns /
+            totalInvested
+        ) * 100
+        : 0;
+
+
+/* =========================================================
+   BALANCES
+========================================================= */
+
+const afterExpenses =
+    totalIncome -
+    totalExpenses;
+
+
+const balance =
+    afterExpenses -
+    totalInvested;
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+document.getElementById(
+    "reportIncome"
+).textContent =
+    money(totalIncome);
+
+
+document.getElementById(
+    "reportExpenses"
+).textContent =
+    money(totalExpenses);
+
+
+document.getElementById(
+    "reportInvestments"
+).textContent =
+    money(totalInvested);
+
+
+document.getElementById(
+    "reportBalance"
+).textContent =
+    money(balance);
+
+
+document.getElementById(
+    "summaryBalance"
+).textContent =
+    money(balance);
+
+
+document.getElementById(
+    "summaryAfterExpenses"
+).textContent =
+    money(afterExpenses);
+
+
+document.getElementById(
+    "summaryInvestments"
+).textContent =
+    money(totalInvested);
+
+
+document.getElementById(
+    "summaryInvestmentValue"
+).textContent =
+    money(currentInvestmentValue);
+
+
+/* =========================================================
+   MONTHLY DATA
+========================================================= */
+
+const months = [
+
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+
+];
+
+
+const monthlyData = {};
+
+
+months.forEach(
+    function(month) {
+
+        monthlyData[month] = {
+
+            income: 0,
+
+            expenses: 0
+
+        };
+
+    }
+);
+
+
+function getMonth(dateString) {
+
+    if (!dateString) {
+
+        return null;
+
+    }
+
+
+    if (
+        /^\d{4}-\d{2}-\d{2}$/.test(
+            dateString
+        )
+    ) {
+
+        const number =
+            dateString.substring(
+                5,
+                7
+            );
+
+
+        return months[
+            Number(number) - 1
+        ];
+
+    }
+
+
+    const parts =
+        dateString.split(" ");
+
+
+    return parts[1] || null;
+
+}
+
+
+transactions.forEach(
+    function(transaction) {
+
+        const month =
+            getMonth(
+                transaction.date
+            );
+
+
+        if (
+            !month ||
+            !monthlyData[month]
+        ) {
+
+            return;
+
+        }
+
+
+        const amount =
+            Number(transaction.amount) || 0;
+
+
+        if (
+            transaction.type === "Income"
+        ) {
+
+            monthlyData[month].income +=
+                amount;
+
+        }
+
+
+        if (
+            transaction.type === "Expense"
+        ) {
+
+            monthlyData[month].expenses +=
+                amount;
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   MONTHLY CHART
+========================================================= */
+
+const incomeData =
+    months.map(
+        month =>
+            monthlyData[month].income
+    );
+
+
+const expenseData =
+    months.map(
+        month =>
+            monthlyData[month].expenses
+    );
+
+
+new Chart(
+    document.getElementById(
+        "incomeExpenseChart"
+    ),
+    {
+
+        type: "line",
+
+        data: {
+
+            labels: months,
+
+            datasets: [
+
+                {
+
+                    label: "Income",
+
+                    data: incomeData,
+
+                    borderColor:
+                        "#3b82f6",
+
+                    backgroundColor:
+                        "rgba(59,130,246,0.10)",
+
+                    fill: true,
+
+                    tension: 0.4,
+
+                    borderWidth: 3,
+
+                    pointRadius: 4,
+
+                    pointHoverRadius: 6
+
+                },
+
+
+                {
+
+                    label: "Expenses",
+
+                    data: expenseData,
+
+                    borderColor:
+                        "#f43f5e",
+
+                    backgroundColor:
+                        "rgba(244,63,94,0.08)",
+
+                    fill: true,
+
+                    tension: 0.4,
+
+                    borderWidth: 3,
+
+                    pointRadius: 4,
+
+                    pointHoverRadius: 6
+
+                }
+
+            ]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+
+            interaction: {
+
+                intersect: false,
+
+                mode: "index"
+
+            },
+
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                },
+
+
+                tooltip: {
+
+                    backgroundColor:
+                        "#111827",
+
+                    padding: 12,
+
+                    cornerRadius: 10,
+
+                    callbacks: {
+
+                        label:
+                            function(context) {
+
+                                return (
+                                    " " +
+                                    context.dataset.label +
+                                    ": " +
+                                    money(
+                                        context.raw
+                                    )
+                                );
+
+                            }
+
+                    }
+
+                }
+
+            },
+
+
+            scales: {
+
+                x: {
+
+                    grid: {
+
+                        display: false
+
+                    },
+
+                    ticks: {
+
+                        color:
+                            "#94a3b8"
+
+                    }
+
+                },
+
+
+                y: {
+
+                    beginAtZero: true,
+
+                    grid: {
+
+                        color:
+                            "rgba(148,163,184,0.10)"
+
+                    },
+
+                    ticks: {
+
+                        color:
+                            "#94a3b8",
+
+                        callback:
+                            function(value) {
+
+                                return "₹" +
+                                    Number(value)
+                                    .toLocaleString(
+                                        "en-IN"
+                                    );
+
+                            }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   EXPENSE CATEGORIES
+========================================================= */
+
+const categories = {};
+
+
+transactions.forEach(
+    function(transaction) {
+
+        if (
+            transaction.type !== "Expense"
+        ) {
+
+            return;
+
+        }
+
+
+        const category =
+            transaction.category ||
+            "Other";
+
+
+        const amount =
+            Number(transaction.amount) || 0;
+
+
+        categories[category] =
+            (
+                categories[category] || 0
+            ) + amount;
+
+    }
+);
+
+
+const categoryEntries =
+    Object.entries(categories)
+    .sort(
+        function(a, b) {
+
+            return b[1] - a[1];
+
+        }
+    );
+
+
+const categoryLabels =
+    categoryEntries.map(
+        entry =>
+            entry[0]
+    );
+
+
+const categoryValues =
+    categoryEntries.map(
+        entry =>
+            entry[1]
+    );
+
+
+/* =========================================================
+   EXPENSE CHART
+========================================================= */
+
+new Chart(
+    document.getElementById(
+        "expenseChart"
+    ),
+    {
+
+        type: "doughnut",
+
+        data: {
+
+            labels:
+                categoryLabels.length
+                    ? categoryLabels
+                    : ["No Expenses"],
+
+            datasets: [
+
+                {
+
+                    data:
+                        categoryValues.length
+                            ? categoryValues
+                            : [1],
+
+                    backgroundColor: [
+
+                        "#6366f1",
+                        "#3b82f6",
+                        "#14b8a6",
+                        "#f59e0b",
+                        "#f43f5e",
+                        "#8b5cf6",
+                        "#06b6d4"
+
+                    ],
+
+                    borderWidth: 0,
+
+                    hoverOffset: 8
+
+                }
+
+            ]
+
+        },
+
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            cutout: "72%",
+
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                },
+
+
+                tooltip: {
+
+                    backgroundColor:
+                        "#111827",
+
+                    padding: 12,
+
+                    cornerRadius: 10,
+
+                    callbacks: {
+
+                        label:
+                            function(context) {
+
+                                return (
+                                    " " +
+                                    context.label +
+                                    ": " +
+                                    money(
+                                        context.raw
+                                    )
+                                );
+
+                            }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   EXPENSE TOTAL
+========================================================= */
+
+document.getElementById(
+    "expenseChartTotal"
+).textContent =
+    money(totalExpenses);
+
+
+/* =========================================================
+   EXPENSE LEGEND
+========================================================= */
+
+const expenseLegend =
+    document.getElementById(
+        "expenseLegend"
+    );
+
+
+const chartColors = [
+
+    "#6366f1",
+    "#3b82f6",
+    "#14b8a6",
+    "#f59e0b",
+    "#f43f5e",
+    "#8b5cf6",
+    "#06b6d4"
+
+];
+
+
+if (
+    categoryEntries.length === 0
+) {
+
+    expenseLegend.innerHTML = `
+
+        <div class="empty-chart">
+            No expense data yet
+        </div>
+
+    `;
+
+}
+else {
+
+    categoryEntries.forEach(
+        function(entry, index) {
+
+            const category =
+                entry[0];
+
+            const amount =
+                entry[1];
+
+
+            const percentage =
+                totalExpenses > 0
+                    ? (
+                        amount /
+                        totalExpenses
+                    ) * 100
+                    : 0;
+
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "expense-legend-item";
+
+
+            item.innerHTML = `
+
+                <div class="legend-category">
+
+                    <i
+                        style="
+                            background:
+                            ${chartColors[
+                                index %
+                                chartColors.length
+                            ]}
+                        "
+                    ></i>
+
+                    <span>
+                        ${category}
+                    </span>
+
+                </div>
+
+                <strong>
+                    ${percentage.toFixed(1)}%
+                </strong>
+
+            `;
+
+
+            expenseLegend.appendChild(
+                item
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CATEGORY TABLE
+========================================================= */
+
+const categoryTable =
+    document.getElementById(
+        "categoryTable"
+    );
+
+
+if (
+    categoryEntries.length === 0
+) {
+
+    categoryTable.innerHTML = `
+
+        <tr>
+
+            <td
+                colspan="3"
+                class="empty-table"
+            >
+                No expense data available yet.
+            </td>
+
+        </tr>
+
+    `;
+
+}
+else {
+
+    categoryEntries.forEach(
+        function(entry) {
+
+            const category =
+                entry[0];
+
+            const amount =
+                entry[1];
+
+
+            const percentage =
+                totalExpenses > 0
+                    ? (
+                        amount /
+                        totalExpenses
+                    ) * 100
+                    : 0;
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <strong>
+                        ${category}
+                    </strong>
+
+                </td>
+
+
+                <td>
+                    ${money(amount)}
+                </td>
+
+
+                <td>
+                    ${percentage.toFixed(1)}%
+                </td>
+
+            `;
+
+
+            categoryTable.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   MONTHLY TABLE
+========================================================= */
+
+const monthlyTable =
+    document.getElementById(
+        "monthlyTable"
+    );
+
+
+let hasMonthlyData = false;
+
+
+months.forEach(
+    function(month) {
+
+        const income =
+            monthlyData[month].income;
+
+
+        const expenses =
+            monthlyData[month].expenses;
+
+
+        if (
+            income === 0 &&
+            expenses === 0
+        ) {
+
+            return;
+
+        }
+
+
+        hasMonthlyData = true;
+
+
+        const monthlyBalance =
+            income -
+            expenses;
+
+
+        const row =
+            document.createElement(
+                "tr"
+            );
+
+
+        row.innerHTML = `
+
+            <td>
+                <strong>
+                    ${month}
+                </strong>
+            </td>
+
+
+            <td class="income-amount">
+                + ${money(income)}
+            </td>
+
+
+            <td class="expense-amount">
+                - ${money(expenses)}
+            </td>
+
+
+            <td>
+                ${money(monthlyBalance)}
+            </td>
+
+        `;
+
+
+        monthlyTable.appendChild(
+            row
+        );
+
+    }
+);
+
+
+if (!hasMonthlyData) {
+
+    monthlyTable.innerHTML = `
+
+        <tr>
+
+            <td
+                colspan="4"
+                class="empty-table"
+            >
+                No monthly transaction data available yet.
+            </td>
+
+        </tr>
+
+    `;
+
+}
+
+
+/* =========================================================
+   INVESTMENT SUMMARY
+========================================================= */
+
+document.getElementById(
+    "investmentTotal"
+).textContent =
+    money(totalInvested);
+
+
+document.getElementById(
+    "investmentValue"
+).textContent =
+    money(currentInvestmentValue);
+
+
+document.getElementById(
+    "investmentReturns"
+).textContent =
+    (
+        investmentReturns >= 0
+            ? "+ "
+            : "- "
+    ) +
+    money(
+        Math.abs(
+            investmentReturns
+        )
+    );
+
+
+document.getElementById(
+    "investmentPercentage"
+).textContent =
+    investmentPercentage.toFixed(2) +
+    "%";
+
+
+/* =========================================================
+   TRANSACTION REPORT
+========================================================= */
+
+const reportTable =
+    document.getElementById(
+        "reportTransactionTable"
+    );
+
+
+const recentTransactions =
+    transactions
+        .slice()
+        .reverse();
+
+
+if (
+    recentTransactions.length === 0
+) {
+
+    reportTable.innerHTML = `
+
+        <tr>
+
+            <td
+                colspan="5"
+                class="empty-table"
+            >
+
+                No transactions available yet.
+
+            </td>
+
+        </tr>
+
+    `;
+
+}
+else {
+
+    recentTransactions.forEach(
+        function(transaction) {
+
+            const amount =
+                Number(
+                    transaction.amount
+                ) || 0;
+
+
+            let displayAmount =
+                money(amount);
+
+
+            if (
+                transaction.type ===
+                "Income"
+            ) {
+
+                displayAmount =
+                    "+ " +
+                    displayAmount;
+
+            }
+
+
+            if (
+                transaction.type ===
+                "Expense"
+            ) {
+
+                displayAmount =
+                    "- " +
+                    displayAmount;
+
+            }
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+                    ${transaction.date || "-"}
+                </td>
+
+
+                <td>
+
+                    <strong>
+                        ${transaction.description || "-"}
+                    </strong>
+
+                </td>
+
+
+                <td>
+                    ${transaction.category || "-"}
+                </td>
+
+
+                <td>
+                    ${transaction.type || "-"}
+                </td>
+
+
+                <td>
+
+                    <strong>
+                        ${displayAmount}
+                    </strong>
+
+                </td>
+
+            `;
+
+
+            reportTable.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+document.getElementById(
+    "transactionCount"
+).textContent =
+    transactions.length +
+    (
+        transactions.length === 1
+            ? " Transaction"
+            : " Transactions"
+    );
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Investments - Finance Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ₹
+            </div>
+
+            <div>
+                <h2>Finance</h2>
+                <span>Tracker</span>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MENU
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="transactions.html">
+
+                <span class="nav-icon">
+                    ⇄
+                </span>
+
+                Transactions
+
+            </a>
+
+
+            <a href="investments.html" class="active">
+
+                <span class="nav-icon">
+                    ↗
+                </span>
+
+                Investments
+
+            </a>
+
+
+            <a href="reports.html">
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Reports
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="secure-box">
+
+                <div class="secure-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <strong>
+                        Your finances
+                    </strong>
+
+                    <span>
+                        are safely stored
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <div class="page-label">
+                    WEALTH MANAGEMENT
+                </div>
+
+                <h1>
+                    Investments
+                </h1>
+
+                <p class="welcome">
+                    Track your investments and monitor your returns.
+                </p>
+
+            </div>
+
+
+            <div class="header-date">
+
+                <span class="date-icon">
+                    ◷
+                </span>
+
+                <div>
+
+                    <span class="date-label">
+                        TODAY
+                    </span>
+
+                    <strong id="todayDate">
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             INVESTMENT SUMMARY
+        ====================================================== -->
+
+        <section class="summary-cards">
+
+
+            <!-- TOTAL INVESTED -->
+
+            <div class="summary-card balance-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon balance-icon">
+                        ₹
+                    </div>
+
+                    <span class="card-badge">
+                        Portfolio
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Total Invested
+                </p>
+
+
+                <h2 id="totalInvested">
+                    ₹0
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        Total amount invested
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CURRENT VALUE -->
+
+            <div class="summary-card investment-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon investment-icon">
+                        ◈
+                    </div>
+
+                    <span class="card-badge purple-badge">
+                        Current
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Current Value
+                </p>
+
+
+                <h2 id="currentValue">
+                    ₹0
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        Present portfolio value
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- RETURNS -->
+
+            <div class="summary-card income-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon income-icon">
+                        ↗
+                    </div>
+
+                    <span class="card-badge green-badge">
+                        Returns
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Total Returns
+                </p>
+
+
+                <h2 id="totalReturns">
+                    ₹0
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        Profit or loss
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- RETURN % -->
+
+            <div class="summary-card expense-card">
+
+                <div class="card-top">
+
+                    <div class="summary-icon expense-icon">
+                        %
+                    </div>
+
+                    <span class="card-badge red-badge">
+                        Performance
+                    </span>
+
+                </div>
+
+
+                <p class="card-label">
+                    Return %
+                </p>
+
+
+                <h2 id="returnPercentage">
+                    0.00%
+                </h2>
+
+
+                <div class="card-footer">
+
+                    <span>
+                        Overall portfolio return
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =====================================================
+             ADD INVESTMENT
+        ====================================================== -->
+
+        <section class="dashboard-panel transactions-section">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="panel-label">
+                        PORTFOLIO
+                    </p>
+
+                    <h2>
+                        Add New Investment
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <form id="investmentForm">
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label for="investmentDate">
+                        Investment Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="investmentDate"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="investmentName">
+                        Investment Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="investmentName"
+                        placeholder="Example: HDFC Mutual Fund"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TYPE -->
+
+                <div class="form-group">
+
+                    <label for="investmentType">
+                        Investment Type
+                    </label>
+
+                    <select
+                        id="investmentType"
+                        required
+                    >
+
+                        <option value="">
+                            Select Investment Type
+                        </option>
+
+                        <option value="Mutual Fund">
+                            Mutual Fund
+                        </option>
+
+                        <option value="Stocks">
+                            Stocks
+                        </option>
+
+                        <option value="Fixed Deposit">
+                            Fixed Deposit
+                        </option>
+
+                        <option value="Gold">
+                            Gold
+                        </option>
+
+                        <option value="Bonds">
+                            Bonds
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- INVESTED -->
+
+                <div class="form-group">
+
+                    <label for="investedAmount">
+                        Invested Amount (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="investedAmount"
+                        placeholder="Enter invested amount"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CURRENT VALUE -->
+
+                <div class="form-group">
+
+                    <label for="currentInvestmentValue">
+                        Current Value (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="currentInvestmentValue"
+                        placeholder="Enter current value"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit">
+                    Add Investment
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+        <!-- =====================================================
+             SEARCH / FILTER
+        ====================================================== -->
+
+        <section class="dashboard-panel transactions-section">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="panel-label">
+                        PORTFOLIO MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Search & Filter
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="investment-filter-grid">
+
+
+                <input
+                    type="text"
+                    id="investmentSearch"
+                    placeholder="🔎 Search investment or type..."
+                >
+
+
+                <select id="investmentSort">
+
+                    <option value="newest">
+                        Newest First
+                    </option>
+
+                    <option value="oldest">
+                        Oldest First
+                    </option>
+
+                    <option value="highReturn">
+                        Highest Return
+                    </option>
+
+                    <option value="lowReturn">
+                        Lowest Return
+                    </option>
+
+                    <option value="highValue">
+                        Highest Value
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+            <button
+                type="button"
+                id="clearInvestmentFilter"
+            >
+                Clear Filters
+            </button>
+
+
+        </section>
+
+
+        <!-- =====================================================
+             INVESTMENT TABLE
+        ====================================================== -->
+
+        <section class="dashboard-panel transactions-section">
+
+
+            <div class="panel-header">
+
+                <div>
+
+                    <p class="panel-label">
+                        INVESTMENT ACTIVITY
+                    </p>
+
+                    <h2>
+                        My Investments
+                    </h2>
+
+                </div>
+
+
+                <span
+                    id="investmentCount"
+                    class="year-badge"
+                >
+                    0 Investments
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Investment
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Invested
+                            </th>
+
+                            <th>
+                                Current Value
+                            </th>
+
+                            <th>
+                                Return
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="investmentTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <span>
+                Finance Tracker
+            </span>
+
+            <span>
+                Personal Finance & Investment Management
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   LOAD INVESTMENTS
+===================================================== */
+
+let investments =
+    JSON.parse(
+        localStorage.getItem("investments")
+    ) || [];
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const investmentForm =
+    document.getElementById(
+        "investmentForm"
+    );
+
+
+const investmentDate =
+    document.getElementById(
+        "investmentDate"
+    );
+
+
+const investmentSearch =
+    document.getElementById(
+        "investmentSearch"
+    );
+
+
+const investmentSort =
+    document.getElementById(
+        "investmentSort"
+    );
+
+
+const clearInvestmentFilter =
+    document.getElementById(
+        "clearInvestmentFilter"
+    );
+
+
+const investmentTable =
+    document.getElementById(
+        "investmentTable"
+    );
+
+
+const investmentCount =
+    document.getElementById(
+        "investmentCount"
+    );
+
+
+/* =====================================================
+   TODAY
+===================================================== */
+
+const currentDate =
+    new Date();
+
+
+const today =
+    currentDate
+        .toISOString()
+        .split("T")[0];
+
+
+investmentDate.max =
+    today;
+
+
+/* =====================================================
+   HEADER DATE
+===================================================== */
+
+document.getElementById(
+    "todayDate"
+).textContent =
+
+    currentDate.toLocaleDateString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+function saveInvestments() {
+
+    localStorage.setItem(
+        "investments",
+        JSON.stringify(
+            investments
+        )
+    );
+
+}
+
+
+/* =====================================================
+   MONEY
+===================================================== */
+
+function money(value) {
+
+    return "₹" +
+        Number(value || 0)
+            .toLocaleString(
+                "en-IN"
+            );
+
+}
+
+
+/* =====================================================
+   DATE FORMAT
+===================================================== */
+
+function formatDate(dateString) {
+
+    if (!dateString) {
+        return "";
+    }
+
+
+    const parts =
+        dateString.split("-");
+
+
+    if (
+        parts.length !== 3
+    ) {
+
+        return dateString;
+
+    }
+
+
+    const months = [
+
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+
+    ];
+
+
+    return (
+
+        parts[2] +
+        " " +
+        months[
+            Number(parts[1]) - 1
+        ] +
+        " " +
+        parts[0]
+
+    );
+
+}
+
+
+/* =====================================================
+   GET INVESTED
+===================================================== */
+
+function getInvested(investment) {
+
+    return Number(
+
+        investment.invested ??
+        investment.investedAmount ??
+        investment.amount ??
+        0
+
+    ) || 0;
+
+}
+
+
+/* =====================================================
+   GET CURRENT VALUE
+===================================================== */
+
+function getCurrentValue(investment) {
+
+    return Number(
+
+        investment.currentValue ??
+        investment.current_value ??
+        investment.value ??
+        0
+
+    ) || 0;
+
+}
+
+
+/* =====================================================
+   GET RETURN
+===================================================== */
+
+function getReturn(investment) {
+
+    return (
+
+        getCurrentValue(investment) -
+        getInvested(investment)
+
+    );
+
+}
+
+
+/* =====================================================
+   UPDATE SUMMARY
+===================================================== */
+
+function updateSummary() {
+
+    let totalInvested = 0;
+
+    let currentValue = 0;
+
+
+    investments.forEach(
+        function(investment) {
+
+            totalInvested +=
+                getInvested(
+                    investment
+                );
+
+
+            currentValue +=
+                getCurrentValue(
+                    investment
+                );
+
+        }
+    );
+
+
+    const totalReturns =
+        currentValue -
+        totalInvested;
+
+
+    const percentage =
+        totalInvested > 0
+
+            ? (
+                totalReturns /
+                totalInvested
+            ) * 100
+
+            : 0;
+
+
+    document.getElementById(
+        "totalInvested"
+    ).textContent =
+        money(totalInvested);
+
+
+    document.getElementById(
+        "currentValue"
+    ).textContent =
+        money(currentValue);
+
+
+    document.getElementById(
+        "totalReturns"
+    ).textContent =
+
+        totalReturns >= 0
+
+            ? "+ " +
+              money(totalReturns)
+
+            : "- " +
+              money(
+                  Math.abs(
+                      totalReturns
+                  )
+              );
+
+
+    document.getElementById(
+        "returnPercentage"
+    ).textContent =
+        percentage.toFixed(2) +
+        "%";
+
+}
+
+
+/* =====================================================
+   DISPLAY INVESTMENTS
+===================================================== */
+
+function displayInvestments() {
+
+    investmentTable.innerHTML = "";
+
+
+    const searchText =
+        investmentSearch.value
+            .toLowerCase()
+            .trim();
+
+
+    const selectedSort =
+        investmentSort.value;
+
+
+    let filtered =
+        investments.filter(
+            function(investment) {
+
+                const name =
+                    String(
+
+                        investment.name ??
+                        investment.investmentName ??
+                        ""
+
+                    )
+                    .toLowerCase();
+
+
+                const type =
+                    String(
+
+                        investment.type ??
+                        investment.investmentType ??
+                        ""
+
+                    )
+                    .toLowerCase();
+
+
+                return (
+
+                    name.includes(
+                        searchText
+                    )
+
+                    ||
+
+                    type.includes(
+                        searchText
+                    )
+
+                );
+
+            }
+        );
+
+
+    /* =================================================
+       SORT
+    ================================================= */
+
+    filtered.sort(
+        function(a, b) {
+
+            if (
+                selectedSort ===
+                "newest"
+            ) {
+
+                return String(
+                    b.date
+                ).localeCompare(
+                    String(a.date)
+                );
+
+            }
+
+
+            if (
+                selectedSort ===
+                "oldest"
+            ) {
+
+                return String(
+                    a.date
+                ).localeCompare(
+                    String(b.date)
+                );
+
+            }
+
+
+            if (
+                selectedSort ===
+                "highReturn"
+            ) {
+
+                return (
+
+                    getReturn(b) -
+                    getReturn(a)
+
+                );
+
+            }
+
+
+            if (
+                selectedSort ===
+                "lowReturn"
+            ) {
+
+                return (
+
+                    getReturn(a) -
+                    getReturn(b)
+
+                );
+
+            }
+
+
+            if (
+                selectedSort ===
+                "highValue"
+            ) {
+
+                return (
+
+                    getCurrentValue(b) -
+                    getCurrentValue(a)
+
+                );
+
+            }
+
+
+            return 0;
+
+        }
+    );
+
+
+    /* =================================================
+       COUNT
+    ================================================= */
+
+    investmentCount.textContent =
+
+        filtered.length +
+
+        (
+
+            filtered.length === 1
+
+                ? " Investment"
+
+                : " Investments"
+
+        );
+
+
+    /* =================================================
+       EMPTY
+    ================================================= */
+
+    if (
+        filtered.length === 0
+    ) {
+
+        investmentTable.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="7"
+                    class="empty-table"
+                >
+
+                    <div>
+                        No investments found.
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* =================================================
+       ROWS
+    ================================================= */
+
+    filtered.forEach(
+        function(investment) {
+
+
+            const invested =
+                getInvested(
+                    investment
+                );
+
+
+            const currentValue =
+                getCurrentValue(
+                    investment
+                );
+
+
+            const returnAmount =
+                getReturn(
+                    investment
+                );
+
+
+            const returnPercentage =
+                invested > 0
+
+                    ? (
+                        returnAmount /
+                        invested
+                    ) * 100
+
+                    : 0;
+
+
+            const name =
+                investment.name ??
+                investment.investmentName ??
+                "";
+
+
+            const type =
+                investment.type ??
+                investment.investmentType ??
+                "";
+
+
+            const returnClass =
+                returnAmount >= 0
+                    ? "amount-income"
+                    : "amount-expense";
+
+
+            const returnDisplay =
+
+                `
+
+                <strong
+                    class="${returnClass}"
+                >
+
+                    ${
+                        returnAmount >= 0
+                            ? "+ "
+                            : "- "
+                    }
+
+                    ${money(
+                        Math.abs(
+                            returnAmount
+                        )
+                    )}
+
+                </strong>
+
+                <br>
+
+                <span
+                    class="${returnClass}"
+                >
+
+                    ${returnPercentage.toFixed(2)}%
+
+                </span>
+
+                `;
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td class="date-cell">
+
+                    ${formatDate(
+                        investment.date
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    <div class="transaction-name">
+
+                        <div
+                            class="transaction-symbol"
+                        >
+                            ${
+                                name
+                                    ? name
+                                        .charAt(0)
+                                        .toUpperCase()
+                                    : "I"
+                            }
+                        </div>
+
+                        <strong>
+                            ${name}
+                        </strong>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <span
+                        class="category-pill"
+                    >
+                        ${type}
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <strong
+                        class="amount-neutral"
+                    >
+                        ${money(invested)}
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+                    <strong
+                        class="amount-neutral"
+                    >
+                        ${money(currentValue)}
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+                    ${returnDisplay}
+
+                </td>
+
+
+                <td>
+
+                    <button
+                        type="button"
+                        class="delete-btn"
+                        data-id="${investment.id}"
+                    >
+                        Delete
+                    </button>
+
+                </td>
+
+            `;
+
+
+            investmentTable.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   ADD INVESTMENT
+===================================================== */
+
+investmentForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        const date =
+            investmentDate.value;
+
+
+        if (
+            date > today
+        ) {
+
+            alert(
+                "Future dates are not allowed. Please select today or a past date."
+            );
+
+            return;
+
+        }
+
+
+        const name =
+            document.getElementById(
+                "investmentName"
+            ).value.trim();
+
+
+        const type =
+            document.getElementById(
+                "investmentType"
+            ).value;
+
+
+        const investedAmount =
+            Number(
+                document.getElementById(
+                    "investedAmount"
+                ).value
+            );
+
+
+        const currentValue =
+            Number(
+                document.getElementById(
+                    "currentInvestmentValue"
+                ).value
+            );
+
+
+        if (
+
+            !date ||
+            !name ||
+            !type ||
+            !investedAmount ||
+            investedAmount <= 0 ||
+            currentValue < 0
+
+        ) {
+
+            alert(
+                "Please enter valid investment details."
+            );
+
+            return;
+
+        }
+
+
+        const investment = {
+
+            id:
+                Date.now(),
+
+            date:
+                date,
+
+            name:
+                name,
+
+            type:
+                type,
+
+            invested:
+                investedAmount,
+
+            currentValue:
+                currentValue
+
+        };
+
+
+        investments.push(
+            investment
+        );
+
+
+        saveInvestments();
+
+
+        investmentForm.reset();
+
+
+        updateSummary();
+
+        displayInvestments();
+
+    }
+);
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+investmentTable.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            !event.target.classList.contains(
+                "delete-btn"
+            )
+        ) {
+
+            return;
+
+        }
+
+
+        const id =
+            Number(
+                event.target.dataset.id
+            );
+
+
+        investments =
+            investments.filter(
+                function(investment) {
+
+                    return (
+                        investment.id !==
+                        id
+                    );
+
+                }
+            );
+
+
+        saveInvestments();
+
+
+        updateSummary();
+
+        displayInvestments();
+
+    }
+);
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+investmentSearch.addEventListener(
+    "input",
+    displayInvestments
+);
+
+
+/* =====================================================
+   SORT
+===================================================== */
+
+investmentSort.addEventListener(
+    "change",
+    displayInvestments
+);
+
+
+/* =====================================================
+   CLEAR FILTERS
+===================================================== */
+
+clearInvestmentFilter.addEventListener(
+    "click",
+    function() {
+
+        investmentSearch.value =
+            "";
+
+        investmentSort.value =
+            "newest";
+
+
+        displayInvestments();
+
+    }
+);
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+updateSummary();
+
+displayInvestments();
+
+</script>
+
+</body>
+
+</html>
